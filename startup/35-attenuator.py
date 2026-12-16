@@ -128,7 +128,8 @@ class Attenuator():
         '''
 
         if db is None:
-            db = Broker.named('opls')
+            # The 'opls' site profile needs its own sign-in; reuse the session's client.
+            db = Broker(tiled_reading_client)
  
         h = db[one_id]
         df = db.get_table(h, fill=False, stream_name='primary')
@@ -141,7 +142,8 @@ class Attenuator():
         The attenuention factors based on the energy
         '''
         if db is None:
-            db = Broker.named('opls')
+            # The 'opls' site profile needs its own sign-in; reuse the session's client.
+            db = Broker(tiled_reading_client)
             
         
         h = db[one_id]
